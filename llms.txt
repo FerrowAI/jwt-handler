@@ -3,10 +3,12 @@
 Install: npm install @ferrow/jwt-handler
 > Minimal JWT generation and validation using HMAC-SHA256 (HS256), built on Node's crypto module with zero dependencies.
 
-Signs and verifies JSON Web Tokens with the HS256 algorithm only. Handles expiration claims, base64url encoding, and signature verification. Does not implement RS256 or refresh tokens; use a full JWT library if you need asymmetric signing.
+Signs and verifies JSON Web Tokens with the HS256 algorithm only. Sets iat and exp in seconds, checks signature (constant time), algorithm, exp and nbf. Does not implement RS256, refresh tokens, or iss and aud checks; use a full JWT library if you need those.
 
 ## API
-- `JWTHandler` - class with `sign(payload, expiresIn)` and `verify(token)` methods
+- `new JWTHandler(secret)` - secret is a string or bytes; an empty one throws
+- `sign(payload, expiresIn = 3600)` - returns a token; expiresIn in seconds
+- `verify(token)` - returns the payload or throws an Error
 
 ## Install
 Each library is a standalone GitHub repo under github.com/FerrowAI.

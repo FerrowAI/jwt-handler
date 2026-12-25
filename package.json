@@ -1,11 +1,17 @@
 {
   "name": "@ferrow/jwt-handler",
-  "version": "1.0.0",
+  "version": "1.1.0",
+  "description": "Minimal JWT generation and validation using HMAC-SHA256 (HS256), built on Node's crypto module with zero dependencies.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
+  "files": [
+    "dist",
+    "llms.txt"
+  ],
   "scripts": {
-    "build": "tsc",
-    "test": "jest"
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test",
+    "prepublishOnly": "npm test"
   },
   "keywords": [
     "jwt",
@@ -15,8 +21,24 @@
     "token",
     "typescript"
   ],
+  "author": "Ruzylo-cloud",
   "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/FerrowAI/jwt-handler.git"
+  },
+  "homepage": "https://github.com/FerrowAI/jwt-handler#readme",
+  "bugs": {
+    "url": "https://github.com/FerrowAI/jwt-handler/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
   "devDependencies": {
-    "@types/node": "^26.2.0"
+    "@types/node": "^20.0.0",
+    "typescript": "^5.0.0"
   }
 }
